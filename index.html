@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="Quez0K5MrrE1bjrQ505_4VZcitjGlsHJHgX8cTQAWJg" />
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>M7MD Polls | منصة الأنشطة</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="logo">M</span><span>M7MD <b>Polls</b></span></a><div class="top-actions"><button id="themeToggle" class="outline preference-btn" type="button" aria-label="تغيير المظهر">☀️ فاتح</button><button id="langToggle" class="outline preference-btn" type="button">English</button><button id="adminOpen" class="outline">لوحة التحكم</button></div></header>
+<main>
+<section class="hero">
+  <div class="eyebrow">منصتك التفاعلية</div><h1>شارك، تعلّم، <span>واكتشف!</span></h1>
+  <p>اختر ما تريد فعله، واستخدم رمزك الشخصي.</p>
+  <div class="join panel"><label for="joinCode">الرمز الشخصي</label><input id="joinCode" placeholder="أدخل الرمز الذي وصلك" maxlength="12">
+   <div class="entry-actions"><button id="joinBtn" class="primary">دخول اللغز / الامتحان / الاستطلاع</button><button id="reviewBtn" class="outline">مراجعة التصحيح</button><button id="studentDashboardBtn" class="outline">لوحة إنجازي</button><button id="dailyChallengeBtn" class="outline">تحدي اليوم</button></div>
+   <small id="joinMsg"></small>
+  </div>
+</section>
+<section id="activityArea" class="panel hidden"></section>
+<section id="adminArea" class="panel hidden">
+  <div class="sectionhead"><div><div class="eyebrow">CONTROL CENTER</div><h2>لوحة التحكم</h2></div><button id="logoutBtn" class="outline">تسجيل الخروج</button></div>
+  <div id="adminLogin"><p class="muted">سجّل الدخول بحساب مشرف تم إنشاؤه من لوحة Supabase.</p><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn" class="primary full">تسجيل الدخول</button><small id="loginMsg"></small></div>
+  <div id="adminDashboard" class="hidden">
+    <section class="v2-admin-tools">
+      <div class="sectionhead"><h3>مركز التطوير 2.0</h3><span class="pill">V2</span></div>
+      <div class="v2-grid">
+        <div class="question-card"><h4>بنك الأسئلة</h4><label>المادة / التصنيف</label><input id="bankSubject" placeholder="رياضيات، علوم، ثقافة عامة"><label>السؤال</label><input id="bankPrompt" placeholder="اكتب السؤال"><label>الخيارات (كل خيار بسطر)</label><textarea id="bankOptions" rows="3" placeholder="الخيار الأول&#10;الخيار الثاني&#10;الخيار الثالث"></textarea><label>رقم الإجابة الصحيحة</label><select id="bankCorrect"><option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option><option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option></select><button id="bankAddBtn" class="primary small">حفظ في بنك الأسئلة</button><small id="bankMsg"></small><div id="bankList"></div></div>
+        <div class="question-card"><h4>تحدي اليوم</h4><p class="muted">اختر سؤالاً من بنك الأسئلة وانشره كتحدي يومي.</p><select id="dailyQuestionSelect"><option value="">حمّل بنك الأسئلة أولاً</option></select><button id="publishDailyBtn" class="primary small">نشر كتحدي اليوم</button><small id="dailyAdminMsg"></small><hr><h4>إعلان / إشعار</h4><input id="noticeTitle" placeholder="عنوان الإشعار"><textarea id="noticeBody" rows="3" placeholder="نص الإعلان"></textarea><button id="noticeAddBtn" class="primary small">نشر الإشعار</button><small id="noticeMsg"></small>
+        </div>
+      </div>
+      <div class="question-card"><h4>إحصائيات عامة</h4><div id="v2Reports" class="v2-stats">سجّل الدخول لعرض التقارير.</div></div>
+    </section>
+    <div class="sectionhead"><h3>إنشاء نشاط جديد</h3><span class="pill">نشاط جديد</span></div>
+    <label>عنوان النشاط</label><input id="newTitle" placeholder="مثلاً: اختبار العلوم">
+    <label>نوع النشاط</label><select id="newType"><option value="poll">استطلاع رأي</option><option value="quiz">لغز</option><option value="exam">امتحان</option></select>
+    <label>وصف مختصر</label><textarea id="newDesc" rows="2" placeholder="اكتب تعليمات للمشاركين..."></textarea>
+    <label>أسماء المشاركين (كل اسم بسطر مستقل)</label>
+    <textarea id="participantNames" rows="4" placeholder="محمد\nأحمد\nسارة"></textarea>
+    <small>سيُنشأ كود دخول خاص لكل اسم، ولا يستطيع استخدامه إلا لنشاطه المخصص.</small>
+    <div id="questionBuilder"><div class="sectionhead"><h3>الأسئلة</h3><button id="addQuestion" class="outline small">＋ إضافة سؤال</button></div><div id="questions"></div></div>
+    <button id="createBtn" class="primary full">إنشاء النشاط وتوليد الكود</button><small id="createMsg"></small>
+    <hr><h3>أنشطتي</h3><div id="myActivities" class="activitylist"></div>
+  </div>
+</section>
+</main>
+<footer>© 2026 M7MD Polls · منصة استطلاعات وألغاز وامتحانات</footer>
+<script src="app.js"></script>
+<script src="preferences.js"></script>
+<script src="v2.js"></script>
+</body></html>
